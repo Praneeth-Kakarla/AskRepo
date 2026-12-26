@@ -1,0 +1,34 @@
+# Copy to application.properties (gitignored) and set the environment variables below.
+# Never put real secrets in this file.
+
+# Database (docker-compose.yml exposes Postgres on 5433)
+spring.datasource.url=${DB_URL:jdbc:postgresql://localhost:5433/askrepo}
+spring.datasource.username=${DB_USERNAME:postgres}
+spring.datasource.password=${DB_PASSWORD}
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.open-in-view=false
+
+# OpenAI (chat and embeddings) and vector store
+spring.ai.openai.api-key=${OPENAI_API_KEY}
+spring.ai.vectorstore.pgvector.initialize-schema=true
+
+# GitHub OAuth app; callback URL: http://localhost:8080/login/oauth2/code/github
+spring.security.oauth2.client.registration.github.client-id=${GITHUB_CLIENT_ID}
+spring.security.oauth2.client.registration.github.client-secret=${GITHUB_CLIENT_SECRET}
+spring.security.oauth2.client.registration.github.scope=read:user,repo
+
+# Must match the cookie deleted on logout in SecurityConfig
+server.servlet.session.cookie.name=ASKREPO_SESSION
+
+# AskRepo
+app.frontend-url=${FRONTEND_URL:http://localhost:3000}
+app.cors.allowed-origins=${CORS_ALLOWED_ORIGINS:http://localhost:3000}
+app.token-encryptor-password=${TOKEN_PASSWORD}
+# Hex string, e.g. from: openssl rand -hex 16
+# Changing the password or salt makes stored GitHub tokens unreadable until users sign in again.
+app.token-encryptor-salt=${TOKEN_SALT}
+
+# Optional tuning (defaults shown)
+# app.indexing.chunk-size=800
+# app.indexing.max-file-bytes=102400
+# app.github.api-delay-ms=50
